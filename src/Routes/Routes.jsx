@@ -1,9 +1,13 @@
 import { createBrowserRouter } from "react-router";
+import Mainlayout from "../MainLayout/Mainlayout";
 
  const router = createBrowserRouter([
   {
     path: "/",
-    element: <div>Hello World</div>,
+    Component:Mainlayout,
+    children:[{
+      
+    }]
   },
 ]);
 

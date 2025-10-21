@@ -1,0 +1,99 @@
+import React from "react";
+import { NavLink } from "react-router";
+import profilePic from "../assets/profile.jpg";
+
+const Navbar = () => {
+  const navbarLinks = (
+    <>
+      <li>
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            isActive
+              ? "text-blue-500 font-semibold"
+              : "text-black hover:text-blue-500"
+          }
+        >
+          Home
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          to="/profile"
+          className={({ isActive }) =>
+            isActive
+              ? "text-blue-500 font-semibold"
+              : "text-black hover:text-blue-500"
+          }
+        >
+          My Profile
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          to="/about-us"
+          className={({ isActive }) =>
+            isActive
+              ? "text-blue-500 font-semibold"
+              : "text-black hover:text-blue-500"
+          }
+        >
+          About Us
+        </NavLink>
+      </li>
+    </>
+  );
+
+  return (
+    <div className="navbar bg-base-100 shadow-b-sm px-4">
+      {/* Navbar Start */}
+      <div className="navbar-start flex items-center gap-2">
+        {/* Hamburger Icon - Mobile Only */}
+        <div className="dropdown lg:hidden">
+          <label tabIndex={0} className="btn btn-ghost p-2">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </label>
+          <ul
+            tabIndex={0}
+            className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow flex flex-col gap-2"
+          >
+            {navbarLinks}
+          </ul>
+        </div>
+
+        {/* Title */}
+        <a className="text-xl font-bold">ToySqueeze</a>
+      </div>
+
+      {/* Navbar Center - Desktop Links */}
+      <div className="navbar-center hidden lg:flex">
+        <ul className="menu menu-horizontal px-1 flex gap-4">{navbarLinks}</ul>
+      </div>
+
+      {/* Navbar End - Profile / Login */}
+      <div className="navbar-end flex items-center gap-3">
+        <img
+          className="w-10 h-10 rounded-full object-cover border border-gray-300"
+          src={profilePic}
+          alt="User"
+        />
+        <button className="btn btn-sm btn-primary">Login</button>
+      </div>
+    </div>
+  );
+};
+
+export default Navbar;
