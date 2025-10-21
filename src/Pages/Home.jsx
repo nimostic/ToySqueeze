@@ -1,10 +1,12 @@
 import React from 'react';
+import { useLoaderData } from 'react-router';
+import FeaturedCategory from '../Components/FeaturedCategory';
 
 const Home = () => {
+    const data = useLoaderData()
+    console.log(data);
     return (
-        <div>
-            this is home
-        </div>
+        <FeaturedCategory data = {data} ></FeaturedCategory>
     );
 };
 

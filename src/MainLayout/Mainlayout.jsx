@@ -2,6 +2,8 @@ import React from "react";
 import Navbar from "../Components/Navbar";
 import { Outlet } from "react-router";
 import BannerSection from "../Components/BannerSection";
+import Footer from "../Components/Footer";
+import FeaturedCategories from "../Components/FeaturedCategory";
 
 const Mainlayout = () => {
   return (
@@ -15,7 +17,9 @@ const Mainlayout = () => {
         <Outlet></Outlet>
       </main>
 
-      <footer></footer>
+      <footer>
+        <Footer></Footer>
+      </footer>
     </div>
   );
 };
