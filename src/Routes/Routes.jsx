@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router";
 import Mainlayout from "../MainLayout/Mainlayout";
 import Home from "../Pages/Home";
+import Toydetails from "../Pages/Toydetails";
 
  const router = createBrowserRouter([
   {
@@ -9,8 +10,14 @@ import Home from "../Pages/Home";
     children:[{
       index: true,
       Component:Home,
-      loader: () => fetch("/toys.json")
-    }]
+      loader:() =>fetch("/pupularToys.json")
+    },
+    {
+      path:"/toy-details/:id",
+      Component:Toydetails,
+      loader:() =>fetch("/toys.json"),
+    }
+  ]
   },
 ]);
 

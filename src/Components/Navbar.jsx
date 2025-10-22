@@ -45,7 +45,7 @@ const Navbar = () => {
   );
 
   return (
-    <div className="navbar bg-base-100 shadow-b-sm px-4">
+    <div className=" navbar bg-base-100 shadow-b-sm px-4">
       {/* Navbar Start */}
       <div className="navbar-start flex items-center gap-2">
         {/* Hamburger Icon - Mobile Only */}
@@ -90,7 +90,7 @@ const Navbar = () => {
           src={profilePic}
           alt="User"
         />
-        <button className="btn btn-sm btn-primary">Login</button>
+        <button className="btn bg-[#4F39F7] text-white">Login</button>
       </div>
     </div>
   );

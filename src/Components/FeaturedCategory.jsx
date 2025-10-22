@@ -1,8 +1,15 @@
-import React from "react";
+import React, { use } from "react";
+import { ToyContext } from "../Provider.jsx/AuthProvider";
+import Loading from "./Loading";
 
-const FeaturedCategory = ({ data }) => {
-  const topThree = data?.slice(0, 3) || [];
-
+const FeaturedCategory = () => {
+  // const topThree = data?.slice(0, 3) || [];
+  const { toys, loading } = use(ToyContext);
+  const topThree = toys?.slice(0, 3) || [];
+  // console.log(topThree);
+  if (loading) {
+    return <Loading />;
+  }
   return (
     <section className="py-10 bg-linear-to-b from-white to-gray-50">
       <div className="max-w-6xl mx-auto px-6 text-center">
@@ -21,7 +28,7 @@ const FeaturedCategory = ({ data }) => {
                 <img
                   src={single.pictureURL}
                   alt={single.toyName}
-                  className="h-48 object-contain transition-transform duration-500 group-hover:scale-105"
+                  className="h-48 rounded-md object-contain transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 

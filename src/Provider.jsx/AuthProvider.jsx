@@ -1,25 +1,26 @@
-// import React, { createContext, useState, useEffect } from "react";
+import React, { createContext, useState, useEffect } from "react";
 
-// export const ToyContext = createContext();
+export const ToyContext = createContext();
 
-// const AuthProvider = ({ children }) => {
-//   const [toys, setToys] = useState([]);
-//   const [loading, setLoading] = useState(true);
+const AuthProvider = ({ children }) => {
+  const [toys, setToys] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-//   useEffect(() => {
-//     fetch("/toys.json")
-//       .then((res) => res.json())
-//       .then((data) => {
-//         setToys(data);
-//         setLoading(false);
-//       });
-//   }, []);
+  useEffect(() => {
+    fetch("/toys.json")
+      .then((res) => res.json())
+      .then((data) => {
+        setToys(data);
+        setLoading(false);
+      });
+  }, []);
 
-//   const authData = {
+  const authData = {
+        toys,
+        loading,
+  }
 
-//   }
+  return <ToyContext value={authData}>{children}</ToyContext>;
+};
 
-//   return <div></div>;
-// };
-
-// export default AuthProvider;
+export default AuthProvider;

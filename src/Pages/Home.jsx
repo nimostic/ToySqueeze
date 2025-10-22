@@ -1,13 +1,22 @@
-import React from 'react';
-import { useLoaderData } from 'react-router';
-import FeaturedCategory from '../Components/FeaturedCategory';
+import React from "react";
+import FeaturedCategory from "../Components/FeaturedCategory";
+import Slider from "../Components/Slider";
+import PopularToys from "../Components/PopularToys";
+import { useLoaderData } from "react-router";
+import BannerSection from "../Components/BannerSection";
 
 const Home = () => {
-    const data = useLoaderData()
-    console.log(data);
-    return (
-        <FeaturedCategory data = {data} ></FeaturedCategory>
-    );
+  
+  const data = useLoaderData()
+
+  return (
+    <>
+      <BannerSection></BannerSection>
+      <FeaturedCategory></FeaturedCategory>
+      <Slider></Slider>
+      <PopularToys data={data}></PopularToys>
+    </>
+  );
 };
 
 export default Home;
