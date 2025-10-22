@@ -11,6 +11,7 @@ const Home = () => {
 
   return (
     <>
+      <title>ToySqueeze</title>
       <BannerSection></BannerSection>
       <FeaturedCategory></FeaturedCategory>
       <Slider></Slider>

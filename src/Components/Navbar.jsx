@@ -19,7 +19,7 @@ const Navbar = () => {
       </li>
       <li>
         <NavLink
-          to="/profile"
+          to="/auth/profile"
           className={({ isActive }) =>
             isActive
               ? "text-blue-500 font-semibold"

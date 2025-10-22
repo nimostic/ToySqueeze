@@ -3,6 +3,8 @@ import { Link } from "react-router";
 
 const Login = () => {
   return (
+    <>
+    <title>login</title>
     <div className="flex justify-center items-center w-full h-full">
       <fieldset className="fieldset bg-base-200 border-2 border-purple-600 rounded-box w-xs md:w-md p-4">
         <legend className="fieldset-legend text-purple-600 text-3xl">
@@ -68,6 +70,7 @@ const Login = () => {
         </p>
       </fieldset>
     </div>
+    </>
   );
 };
 
