@@ -16,9 +16,9 @@ const AuthProvider = ({ children }) => {
   }, []);
 
   const authData = {
-        toys,
-        loading,
-  }
+    toys,
+    loading,
+  };
 
   return <ToyContext value={authData}>{children}</ToyContext>;
 };

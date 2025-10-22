@@ -5,7 +5,7 @@ import Categories from "./Categories";
 
 const BannerSection = () => {
   return (
-    <div className="mt-6 px-4 md:px-8">
+    <div className="w-11/12 mx-auto mt-6 px-4 md:px-8">
       <div className="grid grid-cols-12 gap-4">
         {/* Categories - Left side on desktop, top on mobile */}
         <div className="col-span-12 lg:col-span-3 order-2 lg:order-1">

@@ -1,5 +1,5 @@
 import React from "react";
-import { NavLink } from "react-router";
+import { Link, Links, NavLink } from "react-router";
 import profilePic from "../assets/profile.jpg";
 
 const Navbar = () => {
@@ -75,7 +75,7 @@ const Navbar = () => {
         </div>
 
         {/* Title */}
-        <a className="text-xl font-bold">ToySqueeze</a>
+        <Link to='/' className="text-xl font-bold">ToySqueeze</Link>
       </div>
 
       {/* Navbar Center - Desktop Links */}
@@ -90,7 +90,7 @@ const Navbar = () => {
           src={profilePic}
           alt="User"
         />
-        <button className="btn bg-[#4F39F7] text-white">Login</button>
+        <Link to="/auth/login"  className="btn bg-[#4F39F7] text-white">Login</Link>
       </div>
     </div>
   );
