@@ -6,7 +6,7 @@ import Footer from "../Components/Footer";
 const AuthLayout = () => {
   return (
     <div className="min-h-screen flex flex-col">
-      <header>
+      <header className="w-11/12 mx-auto">
         <Navbar />
       </header>
       <main className="grow flex justify-center items-center my-4">

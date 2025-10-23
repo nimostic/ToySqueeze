@@ -1,12 +1,66 @@
-import React from "react";
+import React, { use, useContext, useState } from "react";
 import { Link } from "react-router";
+import { FaRegEyeSlash } from "react-icons/fa6";
+import { FaRegEye } from "react-icons/fa6";
+import { ToyContext } from "../Provider.jsx/AuthProvider";
+import { toast } from "react-toastify";
 
 const Register = () => {
+  const [showPassword, setShowPassword] = useState(false);
+  const [error,setError] = useState("")
+  const handleShowPassword = () => {
+    setShowPassword(!showPassword);
+  };
+
+  const { setUser, createUser } = use(ToyContext);
+
+  const handleRegister = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    setError("");
+    const name = form.name.value;
+    const email = form.email.value;
+    const password = form.password.value;
+    const photo = form.photoURL.value;
+    console.log({ name, email, password, photo });
+    // password validation
+    if (password.length < 6) {
+      return setError("Password must be at least 6 characters long.");
+    }
+    if (!/[A-Z]/.test(password)) {
+      return setError("Password must contain at least one uppercase letter.");
+    }
+    if (!/[a-z]/.test(password)) {
+      return setError("Password must contain at least one lowercase letter.");
+    }
+
+
+
+    createUser(email, password)
+      .then((userCredential) => {
+        // Signed up
+        const user = userCredential.user;
+        setUser(user);
+        toast("☑️ Sign Up Succesfull...")
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        // console.log(errorCode);
+        // console.log(errorMessage);
+
+        toast(errorMessage);
+      });
+  };
+
   return (
     <>
       <title>Register</title>
       <div className="flex justify-center items-center w-full h-full">
-        <fieldset className="fieldset bg-base-200 border-2 border-purple-600 rounded-box w-xs md:w-md p-4">
+        <form
+          onSubmit={handleRegister}
+          className="fieldset bg-base-200 border-2 border-purple-600 rounded-box w-xs md:w-md p-4"
+        >
           <legend className="fieldset-legend text-purple-600 text-3xl">
             Register
           </legend>
@@ -16,6 +70,7 @@ const Register = () => {
           </label>
           <input
             type="text"
+            name="name"
             className="input text-gray-400 w-full"
             placeholder="Name"
           />
@@ -24,6 +79,7 @@ const Register = () => {
           </label>
           <input
             type="email"
+            name="email"
             className="input text-gray-400 w-full"
             placeholder="Email"
           />
@@ -32,6 +88,7 @@ const Register = () => {
           </label>
           <input
             type="text"
+            name="photoURL"
             className="input text-gray-400 w-full"
             placeholder="photoURL"
           />
@@ -39,13 +96,22 @@ const Register = () => {
           <label className="label text-blue-950 text-sm font-semibold">
             Password
           </label>
-          <input
-            type="password"
-            className="input text-gray-400 w-full"
-            placeholder="Password"
-          />
-
-          <button className="btn bg-white text-black border-[#e5e5e5] mt-4">
+          <div className="relative">
+            <input
+              name="password"
+              type={showPassword ? "text" : "password"}
+              className="input w-full text-gray-400"
+              placeholder="Password"
+            />{" "}
+            <button
+              onClick={handleShowPassword}
+              className="absolute top-4 right-4"
+            >
+              {showPassword ? <FaRegEyeSlash /> : <FaRegEye />}
+            </button>
+          </div>
+          { error && <p className="text-red-500">{error}</p>}
+          <button type="button" className="btn bg-white text-black border-[#e5e5e5] mt-4">
             <svg
               aria-label="Google logo"
               width="16"
@@ -83,7 +149,7 @@ const Register = () => {
               Login
             </Link>{" "}
           </p>
-        </fieldset>
+        </form>
       </div>
     </>
   );

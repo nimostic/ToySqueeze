@@ -7,6 +7,7 @@ import Login from "../Pages/Login";
 import Register from "../Pages/Register";
 import ErrorPage from "../Pages/ErrorPage";
 import MyProfile from "../Pages/MyProfile";
+import ProductCategory from "../Components/ProductCategory";
 
 const router = createBrowserRouter([
   {
@@ -23,6 +24,10 @@ const router = createBrowserRouter([
         Component: Toydetails,
         loader: () => fetch("/toys.json"),
       },
+      {
+        path: "/category/:id",
+        Component:ProductCategory
+      }
     ],
   },
   {

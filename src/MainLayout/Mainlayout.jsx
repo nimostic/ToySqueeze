@@ -7,7 +7,7 @@ import FeaturedCategories from "../Components/FeaturedCategory";
 
 const Mainlayout = () => {
   return (
-    <div>
+    <div className="">
       <header className="w-11/12 mx-auto">
         <Navbar></Navbar>
       </header>

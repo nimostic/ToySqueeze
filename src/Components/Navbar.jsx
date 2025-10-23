@@ -1,8 +1,13 @@
-import React from "react";
+import React, { use } from "react";
 import { Link, Links, NavLink } from "react-router";
 import profilePic from "../assets/profile.jpg";
+import { ToyContext } from "../Provider.jsx/AuthProvider";
 
 const Navbar = () => {
+
+  const {user} = use(ToyContext)
+  // console.log(user);
+
   const navbarLinks = (
     <>
       <li>
@@ -90,7 +95,11 @@ const Navbar = () => {
           src={profilePic}
           alt="User"
         />
-        <Link to="/auth/login"  className="btn bg-[#4F39F7] text-white">Login</Link>
+        {
+          user ? 
+          <Link className="btn bg-[#4F39F7] text-white">Logout</Link>
+           : <Link to="/auth/login"  className="btn bg-[#4F39F7] text-white">Login</Link>
+        }
       </div>
     </div>
   );
