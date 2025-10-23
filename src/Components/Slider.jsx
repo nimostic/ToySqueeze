@@ -7,6 +7,7 @@ import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
 import { ToyContext } from "../Provider.jsx/AuthProvider";
 import Loading from "./Loading";
+import { Link } from "react-router";
 
 const Slider = () => {
   const { toys, loading } = use(ToyContext);
@@ -62,12 +63,12 @@ const Slider = () => {
                 <p className="text-gray-500 text-sm mb-3 line-clamp-2">
                   {toy.description}
                 </p>
-                <a
-                  href={`#`}
+                 <Link
+                  to={`/toy-details/${toy.toyId}`}
                   className="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors underline underline-offset-4"
                 >
-                  SHOP NOW →
-                </a>
+                  View More →
+                </Link>
               </div>
             </SwiperSlide>
           ))}

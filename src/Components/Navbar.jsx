@@ -1,12 +1,22 @@
 import React, { use } from "react";
 import { Link, Links, NavLink } from "react-router";
-import profilePic from "../assets/profile.jpg";
+import profilePic from "../assets/profileIcon.png";
 import { ToyContext } from "../Provider.jsx/AuthProvider";
+import { toast } from "react-toastify";
 
 const Navbar = () => {
-
-  const {user} = use(ToyContext)
-  // console.log(user);
+  const { user, logout } = use(ToyContext);
+  console.log(user);
+  const handleLogout = () => {
+      logout()
+      .then(() => {
+        // Sign-out successful.
+        toast("LogOut successful.")
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
 
   const navbarLinks = (
     <>
@@ -80,7 +90,9 @@ const Navbar = () => {
         </div>
 
         {/* Title */}
-        <Link to='/' className="text-xl font-bold">ToySqueeze</Link>
+        <Link to="/" className="text-xl font-bold">
+          ToySqueeze
+        </Link>
       </div>
 
       {/* Navbar Center - Desktop Links */}
@@ -92,14 +104,16 @@ const Navbar = () => {
       <div className="navbar-end flex items-center gap-3">
         <img
           className="w-10 h-10 rounded-full object-cover border border-gray-300"
-          src={profilePic}
+          src={`${user ? user.photoURL : profilePic}`}
           alt="User"
         />
-        {
-          user ? 
-          <Link className="btn bg-[#4F39F7] text-white">Logout</Link>
-           : <Link to="/auth/login"  className="btn bg-[#4F39F7] text-white">Login</Link>
-        }
+        {user ? (
+          <button onClick={handleLogout} className="btn bg-[#4F39F7] text-white">Logout</button>
+        ) : (
+          <Link to="/auth/login" className="btn bg-[#4F39F7] text-white">
+            Login
+          </Link>
+        )}
       </div>
     </div>
   );

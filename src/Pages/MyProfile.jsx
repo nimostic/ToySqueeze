@@ -1,19 +1,45 @@
-import React from "react";
-import pic from "../assets/profile.jpg";
+import React, { use } from "react";
+import pic from "../assets/profileIcon.png";
+import { ToyContext } from "../Provider.jsx/AuthProvider";
+import { useNavigate } from "react-router";
 
 const MyProfile = () => {
+  const { user, updateUser, setUser } = use(ToyContext);
+  const navigate = useNavigate()
+  const handleUpdate = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    let name = form.name.value;
+    if(name==""){
+      name = user.displayName
+    }
+    const photo = form.photoURL.value;
+    if(name==""){
+      name = user.displayName
+    }
+    console.log({ name, photo });
+
+    updateUser({ displayName: name, photoURL: photo })
+      .then(() => {
+        setUser({...user,displayName: name, photoURL: photo})
+        navigate("/")
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   return (
     <div className="min-h-screen text-gray-100 flex items-center justify-center p-4">
       <div className="rounded-xl bg-[#4F39F7] shadow-xl w-full max-w-5xl flex flex-col lg:flex-row overflow-hidden">
-
         {/* Left Side - Profile Picture & Name */}
         <div className="w-full lg:w-1/3 flex flex-col items-center justify-center p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-white/20">
           <img
-            src={pic}
+            src={user ? user.photoURL : pic}
             alt="Profile"
             className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full object-cover border-4 border-white shadow-md"
           />
-          <h2 className="text-xl sm:text-2xl font-semibold mt-4">Jone Doe</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-4">{user ? user.displayName : "Jon Doe"}</h2>
         </div>
 
         {/* Right Side - Details */}
@@ -24,32 +50,30 @@ const MyProfile = () => {
 
           <div>
             <p className="text-gray-200 text-sm">Email</p>
-            <p className="font-medium break-all">jonedoe@gmail.com</p>
+            <p className="font-medium break-all">{user ? user.email : "example@mail.com"}</p>
           </div>
 
           <div>
             <p className="text-gray-200 text-sm">PhotoURL</p>
             <p className="font-medium break-all">
-              https://i.ibb.co.com/TxKShThJ/Play-Kitchen-Set.jpg
+              {user ? user.photoURL : "You didn't add Photo URL"}
             </p>
           </div>
 
-          <div>
-            <p className="text-gray-200 text-sm">Bio</p>
-
-          </div>
 
           <div>
-            <form className="fieldset space-y-2">
+            <form onSubmit={handleUpdate} className="fieldset space-y-2">
               <label className="label text-gray-200 text-sm">Name</label>
               <input
                 type="text"
+                name="name"
                 className="input input-bordered w-full text-purple-700"
                 placeholder="Updated Name"
               />
               <label className="label text-gray-200 text-sm">PhotoURL</label>
               <input
                 type="text"
+                name="photoURL"
                 className="input input-bordered w-full text-purple-700"
                 placeholder="Please enter a photoURL"
               />
