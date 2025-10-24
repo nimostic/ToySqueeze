@@ -13,7 +13,7 @@ const AllProducts = () => {
         <header className="w-11/12 mx-auto">
           <Navbar />
         </header>
-        <h1 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6 text-center">
+        <h1 className="text-sm sm:text-2xl font-semibold text-gray-800 mb-6 text-center">
           Showing all <span className="text-purple-600">{data.length}</span>{" "}
           results
         </h1>

@@ -77,7 +77,7 @@ const Navbar = () => {
       <div className="navbar-start flex items-center gap-2">
         {/* Hamburger Icon - Mobile Only */}
         <div className="dropdown lg:hidden">
-          <label tabIndex={0} className="btn btn-ghost p-2">
+          <div tabIndex={0} className="btn btn-ghost p-2">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="h-6 w-6"
@@ -92,10 +92,10 @@ const Navbar = () => {
                 d="M4 6h16M4 12h16M4 18h16"
               />
             </svg>
-          </label>
+          </div>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow flex flex-col gap-2"
+            className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow z-1"
           >
             {navbarLinks}
           </ul>
@@ -118,7 +118,8 @@ const Navbar = () => {
           <img
             title={user ? user.displayName : "no user"}
             className="w-10 h-10 rounded-full object-cover border border-gray-300"
-            src={`${user ? user.photoURL : profilePic}`}
+            // src={`${user ? user.photoURL : profilePic}`}
+             src={user?.photoURL || profilePic}
             alt="User"
           />
         </Link>
