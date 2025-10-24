@@ -14,7 +14,7 @@ const Navbar = () => {
         toast("LogOut successful.");
       })
       .catch((error) => {
-        console.log(error);
+        // console.log(error);
       });
   };
 
@@ -102,7 +102,10 @@ const Navbar = () => {
         </div>
 
         {/* Title */}
-        <Link to="/" className="text-xl font-bold">
+        <Link
+          to="/"
+          className="text-xl md:text-2xl font-bold bg-linear-to-r from-purple-500 via-pink-500 to-purple-300 bg-clip-text text-transparent"
+        >
           ToySqueeze
         </Link>
       </div>
@@ -114,12 +117,12 @@ const Navbar = () => {
 
       {/* Navbar End - Profile / Login */}
       <div className="navbar-end flex items-center gap-3">
-        <Link to='/auth/profile'>
+        <Link to="/auth/profile">
           <img
             title={user ? user.displayName : "no user"}
             className="w-10 h-10 rounded-full object-cover border border-gray-300"
             // src={`${user ? user.photoURL : profilePic}`}
-             src={user?.photoURL || profilePic}
+            src={user?.photoURL || profilePic}
             alt="User"
           />
         </Link>

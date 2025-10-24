@@ -1,9 +1,10 @@
 import React, { use, useEffect, useState } from "react";
 import { ToyContext } from "../Provider.jsx/AuthProvider";
 import { Link, useParams } from "react-router";
+import Loading from "./Loading";
 
 const ProductCategory = () => {
-  const { toys } = use(ToyContext);
+  const { toys ,dataLoading} = use(ToyContext);
   const { id } = useParams();
   const [filteredToys, setFilteredToys] = useState([]);
 
@@ -16,14 +17,24 @@ const ProductCategory = () => {
     }
   }, [toys, id]);
 
+  if (dataLoading) {
+    return (
+      <div className="min-h-[calc(100vh-160px)] flex justify-center items-center">
+        <Loading />
+      </div>
+    );
+  }
+
+  if (!dataLoading && filteredToys.length === 0) {
+    return (
+      <div className="min-h-[calc(100vh-160px)] flex justify-center items-center">
+        <p className="text-gray-600 text-lg">No toys found in this category.</p>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-6xl mx-auto mt-8 min-h-[calc(100vh-160px)] p-4">
-      {filteredToys.length === 0 ? (
-        <p className="text-center text-gray-600 flex items-center justify-center">
-          No toys found in this category.
-        </p>
-      ) : (
-        <>
           <h1 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6 text-center">
             Showing all <span className="text-purple-600">{filteredToys.length}</span> results
           </h1>
@@ -71,8 +82,6 @@ const ProductCategory = () => {
               </div>
             ))}
           </div>
-        </>
-      )}
     </div>
   );
 };
