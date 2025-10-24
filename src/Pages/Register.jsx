@@ -1,18 +1,30 @@
-import React, { use, useContext, useState } from "react";
-import { Link } from "react-router";
+import React, { use, useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
 import { FaRegEyeSlash } from "react-icons/fa6";
 import { FaRegEye } from "react-icons/fa6";
 import { ToyContext } from "../Provider.jsx/AuthProvider";
 import { toast } from "react-toastify";
-
+import Aos from "aos";
+import "aos/dist/aos.css";
 const Register = () => {
+  useEffect(() => {
+    Aos.init({
+      duration: 600,
+      once: false,
+      easing: "ease-in-sine",
+      offset: 200,
+    });
+  }, []);
+
   const [showPassword, setShowPassword] = useState(false);
-  const [error,setError] = useState("")
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+
   const handleShowPassword = () => {
     setShowPassword(!showPassword);
   };
 
-  const { setUser, createUser } = use(ToyContext);
+  const { setUser, createUser, googleSignup, updateUser } = use(ToyContext);
 
   const handleRegister = (e) => {
     e.preventDefault();
@@ -34,17 +46,16 @@ const Register = () => {
       return setError("Password must contain at least one lowercase letter.");
     }
 
-
-
     createUser(email, password)
       .then((userCredential) => {
         // Signed up
         const user = userCredential.user;
         setUser(user);
-        toast("☑️ Sign Up Succesfull...")
+        navigate("/");
+        toast("☑️ Sign Up Succesfull...");
       })
       .catch((error) => {
-        const errorCode = error.code;
+        // const errorCode = error.code;
         const errorMessage = error.message;
         // console.log(errorCode);
         // console.log(errorMessage);
@@ -53,10 +64,30 @@ const Register = () => {
       });
   };
 
+  const handleGoogleSignUp = async () => {
+    try {
+      const result = await googleSignup();
+      const user = result.user;
+      updateUser({ displayName: user.displayName, photoURL: user.photoURL })
+        .then(() => {
+          setUser(user)
+          toast.success("☑️ Google Sign-In Successful!");
+          navigate("/");
+        })
+        .catch(console.log);
+    } catch (err) {
+      console.error(err);
+      toast.error(err.message);
+    }
+  };
+
   return (
     <>
       <title>Register</title>
-      <div className="flex justify-center items-center w-full h-full">
+      <div
+        data-aos="fade-zoom-in"
+        className="flex justify-center items-center w-full h-full"
+      >
         <form
           onSubmit={handleRegister}
           className="fieldset bg-base-200 border-2 border-purple-600 rounded-box w-xs md:w-md p-4"
@@ -70,6 +101,7 @@ const Register = () => {
           </label>
           <input
             type="text"
+            required
             name="name"
             className="input text-gray-400 w-full"
             placeholder="Name"
@@ -78,6 +110,7 @@ const Register = () => {
             Email
           </label>
           <input
+            required
             type="email"
             name="email"
             className="input text-gray-400 w-full"
@@ -87,6 +120,7 @@ const Register = () => {
             Photo URL
           </label>
           <input
+            required
             type="text"
             name="photoURL"
             className="input text-gray-400 w-full"
@@ -98,6 +132,7 @@ const Register = () => {
           </label>
           <div className="relative">
             <input
+              required
               name="password"
               type={showPassword ? "text" : "password"}
               className="input w-full text-gray-400"
@@ -110,8 +145,12 @@ const Register = () => {
               {showPassword ? <FaRegEyeSlash /> : <FaRegEye />}
             </button>
           </div>
-          { error && <p className="text-red-500">{error}</p>}
-          <button type="button" className="btn bg-white text-black border-[#e5e5e5] mt-4">
+          {error && <p className="text-red-500">{error}</p>}
+          <button
+            onClick={handleGoogleSignUp}
+            type="button"
+            className="btn bg-white text-black border-[#e5e5e5] mt-4"
+          >
             <svg
               aria-label="Google logo"
               width="16"
@@ -139,7 +178,7 @@ const Register = () => {
                 ></path>
               </g>
             </svg>
-            Login with Google
+            Register with Google
           </button>
 
           <button className="btn bg-[#4F39F7] text-white mt-4">Register</button>

@@ -8,6 +8,8 @@ import Register from "../Pages/Register";
 import ErrorPage from "../Pages/ErrorPage";
 import MyProfile from "../Pages/MyProfile";
 import ProductCategory from "../Components/ProductCategory";
+import PrivateRoute from "../Provider.jsx/PrivateRoute";
+import ToyDetails from "../Pages/Toydetails";
 
 const router = createBrowserRouter([
   {
@@ -19,15 +21,11 @@ const router = createBrowserRouter([
         Component: Home,
         loader: () => fetch("/pupularToys.json"),
       },
-      {
-        path: "/toy-details/:id",
-        Component: Toydetails,
-        loader: () => fetch("/toys.json"),
-      },
+
       {
         path: "/category/:id",
-        Component:ProductCategory
-      }
+        Component: ProductCategory,
+      },
     ],
   },
   {
@@ -47,6 +45,15 @@ const router = createBrowserRouter([
         Component: MyProfile,
       },
     ],
+  },
+  {
+    path: "/toy-details/:id",
+    element: (
+      <PrivateRoute>
+        <ToyDetails></ToyDetails>
+      </PrivateRoute>
+    ),
+    loader: () => fetch("/toys.json"),
   },
   {
     path: "*",

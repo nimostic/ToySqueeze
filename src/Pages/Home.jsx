@@ -4,18 +4,20 @@ import Slider from "../Components/Slider";
 import PopularToys from "../Components/PopularToys";
 import { useLoaderData } from "react-router";
 import BannerSection from "../Components/BannerSection";
-
 const Home = () => {
-  
-  const data = useLoaderData()
+  const data = useLoaderData();
 
   return (
     <>
       <title>ToySqueeze</title>
       <BannerSection></BannerSection>
-      <FeaturedCategory></FeaturedCategory>
+      <section>
+        <FeaturedCategory></FeaturedCategory>
+      </section>
       <Slider></Slider>
-      <PopularToys data={data}></PopularToys>
+      <section>
+        <PopularToys data={data}></PopularToys>
+      </section>
     </>
   );
 };

@@ -8,10 +8,10 @@ const Navbar = () => {
   const { user, logout } = use(ToyContext);
   console.log(user);
   const handleLogout = () => {
-      logout()
+    logout()
       .then(() => {
         // Sign-out successful.
-        toast("LogOut successful.")
+        toast("LogOut successful.");
       })
       .catch((error) => {
         console.log(error);
@@ -103,12 +103,18 @@ const Navbar = () => {
       {/* Navbar End - Profile / Login */}
       <div className="navbar-end flex items-center gap-3">
         <img
+          title={user ? user.displayName : "no user"}
           className="w-10 h-10 rounded-full object-cover border border-gray-300"
           src={`${user ? user.photoURL : profilePic}`}
           alt="User"
         />
         {user ? (
-          <button onClick={handleLogout} className="btn bg-[#4F39F7] text-white">Logout</button>
+          <button
+            onClick={handleLogout}
+            className="btn bg-[#4F39F7] text-white"
+          >
+            Logout
+          </button>
         ) : (
           <Link to="/auth/login" className="btn bg-[#4F39F7] text-white">
             Login

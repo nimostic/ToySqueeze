@@ -1,23 +1,31 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Navbar from "../Components/Navbar";
 import { Outlet } from "react-router";
-import BannerSection from "../Components/BannerSection";
 import Footer from "../Components/Footer";
-import FeaturedCategories from "../Components/FeaturedCategory";
-
+import Aos from "aos";
+import "aos/dist/aos.css";
 const Mainlayout = () => {
+  useEffect(() => {
+    Aos.init({
+      duration: 600, 
+      once: true,
+      easing: "ease-in-sine", 
+      offset: 200,
+    });
+  }, []);
+
   return (
     <div className="">
       <header className="w-11/12 mx-auto">
-        <Navbar></Navbar>
+        <Navbar />
       </header>
 
       <main>
-        <Outlet></Outlet>
+        <Outlet />
       </main>
 
-      <footer>
-        <Footer></Footer>
+      <footer data-aos="fade-up">
+        <Footer />
       </footer>
     </div>
   );

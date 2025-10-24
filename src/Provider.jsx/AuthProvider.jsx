@@ -3,8 +3,10 @@ import app from "../Firebase/firebase.config.js";
 import {
   createUserWithEmailAndPassword,
   getAuth,
+  GoogleAuthProvider,
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  signInWithPopup,
   signOut,
   updateProfile,
 } from "firebase/auth";
@@ -41,6 +43,13 @@ const AuthProvider = ({ children }) => {
     return updateProfile(auth.currentUser,updatedData)
   }
 
+  const googleProvider = new GoogleAuthProvider();
+
+  const googleSignup = () =>{
+    return signInWithPopup(auth,googleProvider)
+  }
+
+
 
   useEffect(() => {
     const unsubcribe = onAuthStateChanged(auth, (currentUser) =>
@@ -60,6 +69,7 @@ const AuthProvider = ({ children }) => {
     user,
     logout,
     updateUser,
+    googleSignup,
   };
 
   return <ToyContext value={authData}>{children}</ToyContext>;

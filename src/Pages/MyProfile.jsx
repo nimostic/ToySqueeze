@@ -1,9 +1,21 @@
-import React, { use } from "react";
+import React, { use, useEffect } from "react";
 import pic from "../assets/profileIcon.png";
 import { ToyContext } from "../Provider.jsx/AuthProvider";
 import { useNavigate } from "react-router";
-
+import Aos from "aos";
+import "aos/dist/aos.css";
 const MyProfile = () => {
+  useEffect(() => {
+      Aos.init({
+        duration: 600, 
+        once: false,
+        easing: "ease-in-sine", 
+        offset: 200,
+      });
+    }, []);
+
+
+
   const { user, updateUser, setUser } = use(ToyContext);
   const navigate = useNavigate()
   const handleUpdate = (e) => {
@@ -30,7 +42,7 @@ const MyProfile = () => {
   };
 
   return (
-    <div className="min-h-screen text-gray-100 flex items-center justify-center p-4">
+    <div data-aos="fade-zoom-in" className="min-h-screen text-gray-100 flex items-center justify-center p-4">
       <div className="rounded-xl bg-[#4F39F7] shadow-xl w-full max-w-5xl flex flex-col lg:flex-row overflow-hidden">
         {/* Left Side - Profile Picture & Name */}
         <div className="w-full lg:w-1/3 flex flex-col items-center justify-center p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-white/20">
