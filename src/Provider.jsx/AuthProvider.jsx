@@ -35,26 +35,25 @@ const AuthProvider = ({ children }) => {
     return signInWithEmailAndPassword(auth, email, password);
   };
 
-  const logout = () =>{
-    return signOut(auth)
-  }
+  const logout = () => {
+    return signOut(auth);
+  };
 
-  const updateUser = (updatedData) =>{
-    return updateProfile(auth.currentUser,updatedData)
-  }
+  const updateUser = (updatedData) => {
+    return updateProfile(auth.currentUser, updatedData);
+  };
 
   const googleProvider = new GoogleAuthProvider();
 
-  const googleSignup = () =>{
-    return signInWithPopup(auth,googleProvider)
-  }
-
-
+  const googleSignup = () => {
+    return signInWithPopup(auth, googleProvider);
+  };
 
   useEffect(() => {
-    const unsubcribe = onAuthStateChanged(auth, (currentUser) =>
-      setUser(currentUser)
-    );
+    const unsubcribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setLoading(false);
+    });
     return () => {
       unsubcribe();
     };

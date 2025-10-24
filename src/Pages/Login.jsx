@@ -39,7 +39,7 @@ const Login = () => {
     signIn(email, password)
       .then((userCredential) => {
         // Signed in
-        const user = userCredential.user;
+        // const user = userCredential.user;
         // ...
         toast("☑️ Login Successfull...");
         navigate(`${location.state ? location.state : "/"}`);

@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 
 const Navbar = () => {
   const { user, logout } = use(ToyContext);
-  console.log(user);
+  // console.log(user);
   const handleLogout = () => {
     logout()
       .then(() => {
@@ -54,6 +54,18 @@ const Navbar = () => {
           }
         >
           About Us
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          to="/all-products/"
+          className={({ isActive }) =>
+            isActive
+              ? "text-blue-500 font-semibold"
+              : "text-black hover:text-blue-500"
+          }
+        >
+          All Products
         </NavLink>
       </li>
     </>

@@ -1,14 +1,14 @@
-import React, { use } from 'react';
+import React, { useContext } from 'react';
 import { ToyContext } from './AuthProvider';
 import Floading from '../Components/Floading';
 import { Navigate, useLocation } from 'react-router';
 
 const PrivateRoute = ({children}) => {
-    const {user,loading} = use(ToyContext)
+    const {user,loading} = useContext(ToyContext)
     const location = useLocation()
-    console.log(location);
+    console.log(loading);
     if(loading) {
-        return <Floading></Floading>
+        return <Floading/>
     }
     if(user && user.email){
         return children

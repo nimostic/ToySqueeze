@@ -10,6 +10,8 @@ import MyProfile from "../Pages/MyProfile";
 import ProductCategory from "../Components/ProductCategory";
 import PrivateRoute from "../Provider.jsx/PrivateRoute";
 import ToyDetails from "../Pages/Toydetails";
+import AllProducts from "../Pages/AllProducts";
+import About from "../Pages/About";
 
 const router = createBrowserRouter([
   {
@@ -25,6 +27,19 @@ const router = createBrowserRouter([
       {
         path: "/category/:id",
         Component: ProductCategory,
+      },
+      {
+        path: "/about-us",
+        Component: About,
+      },
+      {
+        path: "/toy-details/:id",
+        element: (
+          <PrivateRoute>
+            <ToyDetails></ToyDetails>
+          </PrivateRoute>
+        ),
+        loader: () => fetch("/toys.json"),
       },
     ],
   },
@@ -46,13 +61,10 @@ const router = createBrowserRouter([
       },
     ],
   },
+
   {
-    path: "/toy-details/:id",
-    element: (
-      <PrivateRoute>
-        <ToyDetails></ToyDetails>
-      </PrivateRoute>
-    ),
+    path: "/all-products/",
+    Component: AllProducts,
     loader: () => fetch("/toys.json"),
   },
   {
