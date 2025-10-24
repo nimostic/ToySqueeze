@@ -4,10 +4,10 @@ import Loading from "./Loading";
 
 const FeaturedCategory = () => {
   // const topThree = data?.slice(0, 3) || [];
-  const { toys, loading } = use(ToyContext);
+  const { toys, dataLoading } = use(ToyContext);
   const topThree = toys?.slice(0, 3) || [];
   // console.log(topThree);
-  if (loading) {
+  if (dataLoading) {
     return <Loading />;
   }
   return (

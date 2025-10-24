@@ -4,6 +4,8 @@ import { Link } from "react-router";
 
 const About = () => {
   return (
+    <>
+    <title>About</title>
     <div className="max-w-6xl mx-auto px-4 py-12 space-y-12">
       {/* Hero Section with Image */}
       <div className="relative w-full h-64 sm:h-96 rounded-lg overflow-hidden shadow-lg">
@@ -62,6 +64,8 @@ const About = () => {
         </p>
       </div>
     </div>
+    </>
+    
   );
 };
 

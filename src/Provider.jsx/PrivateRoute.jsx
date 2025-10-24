@@ -4,10 +4,10 @@ import Floading from '../Components/Floading';
 import { Navigate, useLocation } from 'react-router';
 
 const PrivateRoute = ({children}) => {
-    const {user,loading} = useContext(ToyContext)
+    const {user,authLoading} = useContext(ToyContext)
     const location = useLocation()
-    console.log(loading);
-    if(loading) {
+    // console.log(authLoading);
+    if(authLoading) {
         return <Floading/>
     }
     if(user && user.email){

@@ -5,6 +5,7 @@ import {
   getAuth,
   GoogleAuthProvider,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
@@ -14,16 +15,19 @@ export const ToyContext = createContext();
 
 const AuthProvider = ({ children }) => {
   const [toys, setToys] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
   const auth = getAuth(app);
+  // console.log(user);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [dataLoading, setDataLoading] = useState(true);
 
   useEffect(() => {
     fetch("/toys.json")
       .then((res) => res.json())
       .then((data) => {
         setToys(data);
-        setLoading(false);
+        setDataLoading(false);
       });
   }, []);
 
@@ -43,16 +47,18 @@ const AuthProvider = ({ children }) => {
     return updateProfile(auth.currentUser, updatedData);
   };
 
+  const updatePassword = (email) =>{
+    return sendPasswordResetEmail(auth,email)
+  }
   const googleProvider = new GoogleAuthProvider();
 
   const googleSignup = () => {
     return signInWithPopup(auth, googleProvider);
   };
-
   useEffect(() => {
     const unsubcribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
-      setLoading(false);
+      setAuthLoading(false);
     });
     return () => {
       unsubcribe();
@@ -61,7 +67,9 @@ const AuthProvider = ({ children }) => {
 
   const authData = {
     toys,
-    loading,
+    // loading,
+    dataLoading,
+    authLoading,
     createUser,
     setUser,
     signIn,
@@ -69,6 +77,7 @@ const AuthProvider = ({ children }) => {
     logout,
     updateUser,
     googleSignup,
+    updatePassword,
   };
 
   return <ToyContext value={authData}>{children}</ToyContext>;

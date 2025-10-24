@@ -2,7 +2,7 @@ import React from "react";
 import { FaRegStarHalfStroke } from "react-icons/fa6";
 import { Link } from "react-router";
 const PopularToys = ({ data }) => {
-  // console.log(data);
+
   return (
     <section className="py-10 bg-linear-to-b from-white to-gray-50">
       <div className="max-w-6xl mx-auto px-6 text-center">

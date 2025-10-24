@@ -12,6 +12,9 @@ import PrivateRoute from "../Provider.jsx/PrivateRoute";
 import ToyDetails from "../Pages/Toydetails";
 import AllProducts from "../Pages/AllProducts";
 import About from "../Pages/About";
+import Loading from "../Components/Loading";
+import Floading from "../Components/Floading";
+import ForgetPassword from "../Pages/ForgetPassword";
 
 const router = createBrowserRouter([
   {
@@ -22,6 +25,7 @@ const router = createBrowserRouter([
         index: true,
         Component: Home,
         loader: () => fetch("/pupularToys.json"),
+        hydrateFallbackElement : <Floading/>
       },
 
       {
@@ -40,6 +44,7 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
         loader: () => fetch("/toys.json"),
+        hydrateFallbackElement:<Floading/>
       },
     ],
   },
@@ -59,6 +64,10 @@ const router = createBrowserRouter([
         path: "/auth/profile",
         Component: MyProfile,
       },
+      {
+        path: "/auth/forget-password",
+        Component: ForgetPassword,
+      },
     ],
   },
 
@@ -66,6 +75,7 @@ const router = createBrowserRouter([
     path: "/all-products/",
     Component: AllProducts,
     loader: () => fetch("/toys.json"),
+    hydrateFallbackElement:<Floading/>
   },
   {
     path: "*",

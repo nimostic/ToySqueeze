@@ -8,7 +8,7 @@ const HotProduct = () => {
     fetch("/pupularToys.json")
       .then((res) => res.json())
       .then((data) => setData(data))
-      .catch((err) => console.error(err));
+      .catch((err) => err);
   }, []);
 
   return (

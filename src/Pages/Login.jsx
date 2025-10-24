@@ -1,5 +1,5 @@
 import React, { use, useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, Links, useLocation, useNavigate } from "react-router";
 import { FaRegEyeSlash } from "react-icons/fa6";
 import { FaRegEye } from "react-icons/fa6";
 import { ToyContext } from "../Provider.jsx/AuthProvider";
@@ -16,12 +16,12 @@ const Login = () => {
     });
   }, []);
 
-  const { signIn ,updateUser ,googleSignup ,setUser} = use(ToyContext);
+  const { signIn, updateUser, googleSignup, setUser } = use(ToyContext);
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  console.log(location);
+  // console.log(location);
   // function
   const handleShowPassword = (e) => {
     e.preventDefault();
@@ -34,14 +34,14 @@ const Login = () => {
     const form = e.target;
     const email = form.email.value;
     const password = form.password.value;
-    console.log({ email, password });
+    // console.log({ email, password });
 
     signIn(email, password)
       .then((userCredential) => {
         // Signed in
-        // const user = userCredential.user;
+        const user = userCredential.user;
         // ...
-        toast("☑️ Login Successfull...");
+        toast(`☑️ Logged in as ${user.displayName}`);
         navigate(`${location.state ? location.state : "/"}`);
         // console.log(user);
       })
@@ -52,23 +52,22 @@ const Login = () => {
       });
   };
 
-    const handleGoogleSignUp = async () => {
-      try {
-        const result = await googleSignup();
-        const user = result.user;
-        updateUser({ displayName: user.displayName, photoURL: user.photoURL })
-          .then(() => {
-            setUser(user)
-            toast.success("☑️ Google Sign-In Successful!");
-            navigate("/");
-          })
-          .catch(console.log);
-      } catch (err) {
-        console.error(err);
-        toast.error(err.message);
-      }
-    };
-
+  const handleGoogleSignUp = async () => {
+    try {
+      const result = await googleSignup();
+      const user = result.user;
+      updateUser({ displayName: user.displayName, photoURL: user.photoURL })
+        .then(() => {
+          setUser(user);
+          toast.success(`☑️ Logged in as ${user.displayName}`);
+          navigate(`${location.state ? location.state : "/"}`);
+        })
+        .catch(error);
+    } catch (err) {
+      // console.error(err);
+      toast.error(err.message);
+    }
+  };
 
   return (
     <>
@@ -114,7 +113,11 @@ const Login = () => {
               {showPassword ? <FaRegEyeSlash /> : <FaRegEye />}
             </button>
           </div>
-          <button onClick={handleGoogleSignUp} className="btn bg-white text-black border-[#e5e5e5] mt-4">
+          <Link to="/auth/forget-password"  className="text-purple-500 hover:underline">Forgot Password?</Link>
+          <button
+            onClick={handleGoogleSignUp}
+            className="btn bg-white text-black border-[#e5e5e5] mt-4"
+          >
             <svg
               aria-label="Google logo"
               width="16"

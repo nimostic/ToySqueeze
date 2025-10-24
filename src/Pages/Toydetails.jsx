@@ -22,7 +22,7 @@ const ToyDetails = () => {
   };
   return (
     <>
-      <title>About</title>
+      <title>Details</title>
       <div className="w-full min-h-screen p-4 md:p-10 flex justify-center">
         <div className="w-full max-w-6xl bg-white shadow-lg rounded-lg flex flex-col md:flex-row gap-6">
           {/* Image Section */}

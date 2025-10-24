@@ -6,6 +6,7 @@ import Aos from "aos";
 import "aos/dist/aos.css";
 
 import oops from "../assets/oops.png"
+import { toast } from "react-toastify";
 
 const MyProfile = () => {
   useEffect(() => {
@@ -18,31 +19,36 @@ const MyProfile = () => {
   }, []);
 
   const { user, updateUser, setUser } = use(ToyContext);
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const handleUpdate = (e) => {
     e.preventDefault();
     const form = e.target;
-    let name = form.name.value;
-    if (name == "") {
+    let name = form.name.value.trim();
+    if (!name) {
       name = user.displayName;
     }
-    const photo = form.photoURL.value;
-    if (name == "") {
-      name = user.displayName;
+    let photo = form.photoURL.value.trim();
+    if (!photo) {
+      photo = user.photoURL;
     }
-    console.log({ name, photo });
+    // console.log({ name, photo });
 
     updateUser({ displayName: name, photoURL: photo })
       .then(() => {
         setUser({ ...user, displayName: name, photoURL: photo });
-        navigate("/");
+        // navigate("/");
+        form.reset()
+        toast.success("Profile updated successfully!");
       })
       .catch((error) => {
-        console.log(error);
+        error
+        // console.log(error);
       });
   };
 
   return (
+    <>
+    <title>Profile</title>
     <div
       data-aos="fade-zoom-in"
       className="min-h-screen text-gray-100 flex items-center justify-center p-4"
@@ -111,6 +117,7 @@ const MyProfile = () => {
         </div>
       )}
     </div>
+    </>
   );
 };
 

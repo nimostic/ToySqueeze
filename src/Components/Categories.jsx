@@ -14,7 +14,6 @@ const Categories = () => {
     }, {})
   );
 
-  // console.log(uniqueCategories);
 
   return (
     <div className="flex flex-col h-60 md:h-80 lg:h-120 overflow-y-auto gap-2 mt-2">

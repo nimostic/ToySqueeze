@@ -34,7 +34,7 @@ const Register = () => {
     const email = form.email.value;
     const password = form.password.value;
     const photo = form.photoURL.value;
-    console.log({ name, email, password, photo });
+    // console.log({ name, email, password, photo });
     // password validation
     if (password.length < 6) {
       return setError("Password must be at least 6 characters long.");
@@ -48,19 +48,20 @@ const Register = () => {
 
     createUser(email, password)
       .then((userCredential) => {
-        // Signed up
         const user = userCredential.user;
-        setUser(user);
-        navigate("/");
-        toast("☑️ Sign Up Succesfull...");
+        updateUser({ displayName: name, photoURL: photo })
+          .then(() => {
+            setUser({ ...user, displayName: name, photoURL: photo });
+            toast("☑️ Sign Up Successful...");
+            navigate("/");
+          })
+          .catch((error) => {
+            // console.log(error);
+            toast.error("Failed to update profile!");
+          });
       })
       .catch((error) => {
-        // const errorCode = error.code;
-        const errorMessage = error.message;
-        // console.log(errorCode);
-        // console.log(errorMessage);
-
-        toast(errorMessage);
+        toast.error(error.message);
       });
   };
 
@@ -70,7 +71,7 @@ const Register = () => {
       const user = result.user;
       updateUser({ displayName: user.displayName, photoURL: user.photoURL })
         .then(() => {
-          setUser(user)
+          setUser(user);
           toast.success("☑️ Google Sign-In Successful!");
           navigate("/");
         })
@@ -139,6 +140,7 @@ const Register = () => {
               placeholder="Password"
             />{" "}
             <button
+              type="button"
               onClick={handleShowPassword}
               className="absolute top-4 right-4"
             >

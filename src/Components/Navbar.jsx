@@ -114,12 +114,14 @@ const Navbar = () => {
 
       {/* Navbar End - Profile / Login */}
       <div className="navbar-end flex items-center gap-3">
-        <img
-          title={user ? user.displayName : "no user"}
-          className="w-10 h-10 rounded-full object-cover border border-gray-300"
-          src={`${user ? user.photoURL : profilePic}`}
-          alt="User"
-        />
+        <Link to='/auth/profile'>
+          <img
+            title={user ? user.displayName : "no user"}
+            className="w-10 h-10 rounded-full object-cover border border-gray-300"
+            src={`${user ? user.photoURL : profilePic}`}
+            alt="User"
+          />
+        </Link>
         {user ? (
           <button
             onClick={handleLogout}

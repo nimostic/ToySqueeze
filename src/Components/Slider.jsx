@@ -10,11 +10,11 @@ import Loading from "./Loading";
 import { Link } from "react-router";
 
 const Slider = () => {
-  const { toys, loading } = use(ToyContext);
-  if (loading) {
+  const { toys, dataLoading } = use(ToyContext);
+  if (dataLoading) {
     return <Loading />;
   }
-  const randomToys = toys?.sort(() => 0.5 - Math.random()).slice(0, 10) || [];
+  // const randomToys = toys?.sort(() => 0.5 - Math.random()).slice(0, 10) || [];
 
   return (
     <section className="py-10 bg-linear-to-b from-white to-gray-50">
@@ -30,7 +30,7 @@ const Slider = () => {
           slidesPerView={"auto"}
           loop={true}
           autoplay={{
-            delay: 2500,
+            delay: 1500,
             disableOnInteraction: false,
           }}
           coverflowEffect={{
@@ -44,7 +44,7 @@ const Slider = () => {
           modules={[EffectCoverflow, Pagination, Autoplay]}
           className="w-full"
         >
-          {randomToys.map((toy) => (
+          {toys.map((toy) => (
             <SwiperSlide
               key={toy.toyId}
               className="max-w-[280px] md:max-w-[320px] lg:max-w-[360px]"
