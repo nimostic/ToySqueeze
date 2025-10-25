@@ -26,13 +26,13 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-2">Follow Us</h3>
             <div className="flex space-x-4 text-xl">
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-yellow-300 transition-colors">
+              <a href="https://www.facebook.com/riyadreverie" target="_blank" rel="noopener noreferrer" className="hover:text-yellow-300 transition-colors">
                 <FaFacebookF />
               </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-yellow-300 transition-colors">
+              <a href="https://x.com/abunayeemriyad" target="_blank" rel="noopener noreferrer" className="hover:text-yellow-300 transition-colors">
                 <FaTwitter />
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-yellow-300 transition-colors">
+              <a href="https://www.instagram.com/riyad_reverie/" target="_blank" rel="noopener noreferrer" className="hover:text-yellow-300 transition-colors">
                 <FaInstagram />
               </a>
             </div>

@@ -113,7 +113,14 @@ const Login = () => {
               {showPassword ? <FaRegEyeSlash /> : <FaRegEye />}
             </button>
           </div>
-          <Link to="/auth/forget-password"  className="text-purple-500 hover:underline">Forgot Password?</Link>
+          <div className="">
+            <Link
+              to="/auth/forget-password"
+              className="inline text-purple-500 hover:underline"
+            >
+              Forgot Password?
+            </Link>
+          </div>
           <button
             onClick={handleGoogleSignUp}
             className="btn bg-white text-black border-[#e5e5e5] mt-4"
