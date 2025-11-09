@@ -10,29 +10,60 @@ const Footer = () => {
           <div>
             <h2 className="text-2xl font-bold mb-2">ToySqueeze</h2>
             <p className="text-gray-200 max-w-sm">
-              Your go-to platform for fun, creative, and safe toys. Inspiring playtime adventures for kids of all ages!
+              Your go-to platform for fun, creative, and safe toys. Inspiring
+              playtime adventures for kids of all ages!
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="flex flex-col space-y-2">
             <h3 className="text-lg font-semibold mb-2">Quick Links</h3>
-            <a href="/terms" className="hover:text-yellow-300 transition-colors">Terms & Conditions</a>
-            <a href="/privacy" className="hover:text-yellow-300 transition-colors">Privacy Policy</a>
-            <a href="/contact" className="hover:text-yellow-300 transition-colors">Contact Us</a>
+            <a
+              href="/terms"
+              className="hover:text-yellow-300 transition-colors"
+            >
+              Terms & Conditions
+            </a>
+            <a
+              href="/privacy"
+              className="hover:text-yellow-300 transition-colors"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="/contact"
+              className="hover:text-yellow-300 transition-colors"
+            >
+              Contact Us
+            </a>
           </div>
 
           {/* Social Media */}
           <div>
             <h3 className="text-lg font-semibold mb-2">Follow Us</h3>
             <div className="flex space-x-4 text-xl">
-              <a href="https://www.facebook.com/riyadreverie" target="_blank" rel="noopener noreferrer" className="hover:text-yellow-300 transition-colors">
+              <a
+                href="https://www.facebook.com/riyadreverie"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-yellow-300 transition-colors"
+              >
                 <FaFacebookF />
               </a>
-              <a href="https://x.com/abunayeemriyad" target="_blank" rel="noopener noreferrer" className="hover:text-yellow-300 transition-colors">
+              <a
+                href="https://x.com/abunayeemriyad"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-yellow-300 transition-colors"
+              >
                 <FaTwitter />
               </a>
-              <a href="https://www.instagram.com/riyad_reverie/" target="_blank" rel="noopener noreferrer" className="hover:text-yellow-300 transition-colors">
+              <a
+                href="https://www.instagram.com/riyad_reverie/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-yellow-300 transition-colors"
+              >
                 <FaInstagram />
               </a>
             </div>
